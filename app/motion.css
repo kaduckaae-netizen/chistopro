@@ -1,0 +1,56 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-depth] {
+    --pitch: 13deg;
+    --yaw: -9deg;
+    --lift: 21px;
+    --depth: -58px;
+  }
+
+  [data-depth="heading"] { --pitch: 12deg; --yaw: 0deg; --lift: 12px; --depth: -36px; }
+  [data-depth="float"] { --pitch: -14deg; --yaw: 18deg; --lift: 24px; }
+  [data-depth="fold"] { --pitch: -23deg; --yaw: 0deg; --lift: 10px; --depth: -22px; }
+  [data-depth="badge"] { --pitch: 17deg; --yaw: -11deg; --lift: 8px; --depth: -18px; }
+
+  [data-depth="card"]:nth-child(even),
+  li:nth-child(even) > [data-depth="card"] { --yaw: 10deg; }
+
+  [data-depth].motion-arrived {
+    animation: panel-appear 690ms cubic-bezier(.17, .72, .23, 1);
+  }
+
+  [data-depth]:focus-within {
+    animation: none;
+  }
+
+  .hero-copy { animation: panel-appear 660ms cubic-bezier(.17, .72, .23, 1); }
+  .brand-mark { animation: brand-turn 680ms cubic-bezier(.17, .72, .23, 1); }
+
+  .faq-items details[open] > p { animation: panel-appear 340ms ease-out; }
+  .faq-items summary > span { transition: transform 320ms ease-out; }
+  .faq-items details[open] summary > span { transform: perspective(150px) rotateX(180deg); }
+  .button:active { transform: perspective(350px) translateZ(-9px) rotateX(7deg); }
+
+  @keyframes panel-appear {
+    from {
+      transform: perspective(880px) translate3d(0, var(--lift, 16px), var(--depth, -48px))
+        rotateX(var(--pitch, 12deg)) rotateY(var(--yaw, 0deg));
+    }
+    to { transform: none; }
+  }
+
+  @keyframes brand-turn {
+    from { transform: perspective(140px) rotateY(-64deg) rotateX(22deg); }
+    to { transform: none; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is([data-depth="card"], [data-depth="badge"], [data-depth="fold"], .quote-summary) {
+    transition: transform 280ms ease-out, box-shadow 280ms ease-out;
+  }
+
+  :is([data-depth="card"], [data-depth="badge"], [data-depth="fold"], .quote-summary):hover:not(:focus-within) {
+    transform: perspective(850px) translateY(-3px) rotateX(4deg) rotateY(-4deg);
+    box-shadow: 0 10px 27px #183c2c18;
+  }
+}

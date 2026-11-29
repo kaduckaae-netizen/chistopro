@@ -1,0 +1,11 @@
+{
+  "rates": {
+    "regular": {"perM2": 110, "minimum": 4800},
+    "deep": {"perM2": 190, "minimum": 8600},
+    "renovation": {"perM2": 270, "minimum": 9500},
+    "office": {"perM2": 50, "minimum": 3950}
+  },
+  "includedBathrooms": 1,
+  "extraBathroom": 1000,
+  "extras": {"windows": 1000, "fridge": 900, "oven": 900, "sofa": 3000}
+}
